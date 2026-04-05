@@ -1,0 +1,158 @@
+// ─── Variáveis ────────────────────────────────────────────────────────────────
+$cor-primaria:    #3c3489;
+$cor-secundaria:  #1d9e75;
+$cor-fundo:       #f4f4f4;
+$cor-texto:       #333333;
+$fonte-base:      'Segoe UI', Arial, sans-serif;
+$raio-borda:      8px;
+$espacamento:     16px;
+
+// ─── Mixins ───────────────────────────────────────────────────────────────────
+@mixin flexbox($direcao: row, $alinhamento: center, $justificativa: center) {
+  display:         flex;
+  flex-direction:  $direcao;
+  align-items:     $alinhamento;
+  justify-content: $justificativa;
+}
+
+@mixin responsivo($breakpoint) {
+  @if $breakpoint == tablet {
+    @media (max-width: 768px) { @content; }
+  } @else if $breakpoint == mobile {
+    @media (max-width: 480px) { @content; }
+  }
+}
+
+@mixin botao($bg, $cor: #fff) {
+  background-color: $bg;
+  color:            $cor;
+  border:           none;
+  border-radius:    $raio-borda;
+  padding:          ($espacamento / 2) $espacamento;
+  cursor:           pointer;
+  transition:       background-color 0.2s ease;
+
+  &:hover { background-color: darken($bg, 10%); }
+}
+
+// ─── Reset básico ─────────────────────────────────────────────────────────────
+* {
+  box-sizing: border-box;
+  margin:     0;
+  padding:    0;
+}
+
+// ─── Base ─────────────────────────────────────────────────────────────────────
+body {
+  font-family:      $fonte-base;
+  background-color: $cor-fundo;
+  color:            $cor-texto;
+  line-height:      1.6;
+}
+
+// ─── Container ────────────────────────────────────────────────────────────────
+.container {
+  max-width: 1200px;
+  margin:    0 auto;
+  padding:   0 $espacamento;
+
+  @include responsivo(tablet) { padding: 0 ($espacamento / 2); }
+}
+
+// ─── Header ───────────────────────────────────────────────────────────────────
+.header {
+  background-color: $cor-primaria;
+  color:            #fff;
+  padding:          $espacamento * 2 0;
+
+  @include flexbox(row, center, space-between);
+
+  &__logo {
+    font-size:   1.5rem;
+    font-weight: bold;
+  }
+
+  &__nav {
+    @include flexbox(row, center, flex-end);
+    gap: $espacamento;
+
+    a {
+      color:           #fff;
+      text-decoration: none;
+      font-size:       0.95rem;
+
+      &:hover { text-decoration: underline; }
+    }
+  }
+
+  @include responsivo(mobile) {
+    @include flexbox(column, center, center);
+    gap: $espacamento;
+  }
+}
+
+// ─── Hero ─────────────────────────────────────────────────────────────────────
+.hero {
+  background: linear-gradient(135deg, $cor-primaria 0%, $cor-secundaria 100%);
+  color:      #fff;
+  text-align: center;
+  padding:    $espacamento * 5 0;
+
+  h1 { font-size: 2.5rem; margin-bottom: $espacamento; }
+  p  { font-size: 1.1rem; opacity: 0.9; }
+
+  &__botao {
+    @include botao(#fff, $cor-primaria);
+    margin-top:  $espacamento * 1.5;
+    font-size:   1rem;
+    font-weight: bold;
+    display:     inline-block;
+  }
+}
+
+// ─── Cards ────────────────────────────────────────────────────────────────────
+.cards {
+  @include flexbox(row, stretch, space-between);
+  gap:     $espacamento;
+  padding: $espacamento * 3 0;
+  flex-wrap: wrap;
+}
+
+.card {
+  background:    #fff;
+  border-radius: $raio-borda;
+  padding:       $espacamento * 1.5;
+  box-shadow:    0 2px 8px rgba(0, 0, 0, 0.08);
+  flex:          1 1 280px;
+  transition:    transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform:  translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  &__titulo {
+    font-size:     1.1rem;
+    font-weight:   bold;
+    color:         $cor-primaria;
+    margin-bottom: $espacamento / 2;
+  }
+
+  &__texto { font-size: 0.9rem; color: lighten($cor-texto, 20%); }
+
+  &__botao { @include botao($cor-secundaria); margin-top: $espacamento; }
+}
+
+// ─── Footer ───────────────────────────────────────────────────────────────────
+.footer {
+  background-color: darken($cor-primaria, 10%);
+  color:            rgba(255, 255, 255, 0.7);
+  text-align:       center;
+  padding:          $espacamento * 2 0;
+  font-size:        0.85rem;
+
+  a {
+    color: $cor-secundaria;
+    &:hover { color: lighten($cor-secundaria, 15%); }
+  }
+}

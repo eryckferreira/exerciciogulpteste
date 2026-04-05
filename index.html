@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercício Gulp</title>
+  <link rel="stylesheet" href="dist/css/main.min.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <span class="header__logo">ExercícioGulp</span>
+      <nav class="header__nav">
+        <a href="#">Início</a>
+        <a href="#">Sobre</a>
+        <a href="#">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Gulp em Ação</h1>
+      <p>SASS compilado, imagens comprimidas e JavaScript minificado automaticamente.</p>
+      <a href="#cards" class="hero__botao">Ver projeto</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="cards" id="cards">
+      <div class="card">
+        <h2 class="card__titulo">Compilação SASS</h2>
+        <p class="card__texto">O Gulp compila os arquivos SCSS em CSS minificado com sourcemap gerado automaticamente.</p>
+        <button class="card__botao">Saiba mais</button>
+      </div>
+      <div class="card">
+        <h2 class="card__titulo">Compressão de Imagens</h2>
+        <p class="card__texto">JPG, PNG, GIF e SVG são otimizados sem perda de qualidade visual perceptível.</p>
+        <button class="card__botao">Saiba mais</button>
+      </div>
+      <div class="card">
+        <h2 class="card__titulo">Minificação JS</h2>
+        <p class="card__texto">Todos os arquivos JS são concatenados e minificados em um único bundle compacto.</p>
+        <button class="card__botao">Saiba mais</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Exercício Gulp &mdash; <a href="#">ver no GitHub</a></p>
+  </footer>
+
+  <script src="dist/js/main.min.js"></script>
+</body>
+</html>

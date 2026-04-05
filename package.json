@@ -1,0 +1,20 @@
+{
+  "name": "exercicio_gulp",
+  "version": "1.0.0",
+  "description": "Exercício Gulp - compilação SASS, compressão de imagens e JavaScript",
+  "scripts": {
+    "start": "gulp",
+    "build": "gulp build"
+  },
+  "devDependencies": {
+    "gulp": "^4.0.2",
+    "gulp-sass": "^5.1.0",
+    "sass": "^1.69.5",
+    "gulp-uglify": "^3.0.2",
+    "gulp-imagemin": "^7.1.0",
+    "gulp-rename": "^2.0.0",
+    "gulp-sourcemaps": "^3.0.0",
+    "gulp-concat": "^2.6.0",
+    "del": "^6.1.1"
+  }
+}
